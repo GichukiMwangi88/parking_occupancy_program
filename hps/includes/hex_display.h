@@ -1,80 +1,49 @@
-#ifndef HEX_DISPLAY_H
-#define HEX_DISPLAY_H
 
 /*
  * Robert Mwangi
  * SWE-350
- * November 19, 2026
+ * December 3, 2026
  * Parking Occupancy Management System
- * 
+ *
  * File: hex_display.h
  *
  * Purpose:
- * Declare interfaces for displaying parking availability
- * using the DE10-Standard seven-segment HEX displays.
+ * Declare public interfaces for controlling the
+ * DE10-Standard seven-segment HEX displays.
  *
- * Status: STUB - Milestone Release 2
- *
- * Physical HEX display integration will be completed
- * in a future release.
+ * Status: Implemented - Milestone Release 4
  */
+
+#ifndef HEX_DISPLAY_H
+#define HEX_DISPLAY_H
 
 #include <stdint.h>
 
-/**
- * Simulates writing a digit to a HEX display.
+/*
+ * Write a decimal digit to a selected HEX display.
  *
- * Currently prints the selected display and digit
- * to the terminal instead of accessing FPGA hardware.
+ * Parameters:
+ *   display_index - HEX display index (0-5).
+ *   digit         - Decimal digit (0-9).
  *
- * display_index HEX display index (0-5).
- * digit Decimal digit to display (0-9).
- *
- * Return 0 if simulation succeeds.
- *        -1 if an invalid argument is provided.
- *
- * Pseudocode:
- * 1. Validate the display index.
- * 2. Validate the digit.
- * 3. Simulate output through the terminal.
- * 4. Return the simulation result.
- *
- * TODO:
- * Implement active-low seven-segment encoding
- * and memory-mapped FPGA register writes.
+ * Returns:
+ *    0 - Register write completed successfully.
+ *   -1 - Invalid argument or register pointer.
  */
 int hex_display_write(uint8_t display_index, uint8_t digit);
 
-/**
- * Simulates displaying available parking spaces.
+/*
+ * Display available parking spaces on HEX1 and HEX0.
  *
- * Calculates the tens and ones digits from the number
- * of available parking spaces.
+ * HEX1 represents the tens digit.
+ * HEX0 represents the ones digit.
  *
- * HEX1 displays the tens digit.
- * HEX0 displays the ones digit.
+ * Parameters:
+ *   available - Number of available parking spaces.
  *
- * Examples:
- *   10 available spaces -> HEX1 = 1, HEX0 = 0
- *    7 available spaces -> HEX1 = 0, HEX0 = 7
- *    0 available spaces -> HEX1 = 0, HEX0 = 0
- *
- * Parameter available Number of available parking spaces (0-10).
- *
- * Return 0 if simulation succeeds.
- *        -1 if an invalid value or simulated write fails.
- *
- * Pseudocode:
- * 1. Validate that available is between 0 and 10.
- * 2. Extract the tens digit using integer division.
- * 3. Extract the ones digit using modulo.
- * 4. Simulate writing the tens digit to HEX1.
- * 5. Simulate writing the ones digit to HEX0.
- * 6. Return success or failure.
- *
- * TODO:
- * Replace simulated output with physical HEX hardware
- * control while preserving this function interface.
+ * Returns:
+ *    0 - Both register writes completed successfully.
+ *   -1 - Invalid availability or display write failure.
  */
 int hex_display_available_spaces(uint32_t available);
 

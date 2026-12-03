@@ -24,3 +24,12 @@ $(TARGET): $(OBJS)
 src/%.o: src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Remove generated object files and executable.
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+# Declare targets that do not represent actual files.
+.PHONY: all clean
+
+
+
