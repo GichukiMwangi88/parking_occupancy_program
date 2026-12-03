@@ -9,9 +9,8 @@
  * Purpose:
  * Coordinate FPGA hardware initialization,
  * pushbutton events, parking occupancy,
- * and LED output.
+ * LED indicators, and seven-segment HEX displays.
  */
-
 #define _POSIX_C_SOURCE 200809L
 
 #include <stdio.h>
@@ -115,12 +114,12 @@ int main(void)
     // Display the initial occupancy on the FPGA LEDs.
     led_display_occupancy(parking_get_occupancy());
 
-    // Simulate displaying the initial number of available spaces.
+    // Display the initial number of available parking spaces.
     // The parking lot starts empty, so all 10 spaces are available.
     if (hex_display_available_spaces(
             parking_get_available_spaces()) != 0)
     {
-        fprintf(stderr, "ERROR: HEX stub initialization failed.\n");
+        fprintf(stderr, "ERROR: HEX display initialization failed.\n");
 
         hal_cleanup();
         return 1;
@@ -225,18 +224,18 @@ int main(void)
             }
         }
 
-        // Update both the physical LEDs and simulated HEX displays
-        // whenever a valid debounced button press is detected.
+        // Update the LED indicators and physical HEX displays
+        // whenever a debounced button press is detected.
         if (pressed_events != 0)
         {
             // Display occupied parking spaces using the onboard LEDs.
             led_display_occupancy(parking_get_occupancy());
 
-            // Simulate displaying available spaces on HEX1 and HEX0.
+            // Display available parking spaces on HEX1 and HEX0.
             if (hex_display_available_spaces(
                     parking_get_available_spaces()) != 0)
             {
-                fprintf(stderr, "ERROR: HEX stub update failed.\n");
+                fprintf(stderr, "ERROR: HEX display update failed.\n");
 
                 exit_status = 1;
                 break;

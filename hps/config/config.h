@@ -1,6 +1,4 @@
 
-#ifndef PARKING_OCCUPANCY_CONFIG_H
-#define PARKING_OCCUPANCY_CONFIG_H
 /* 
  * Robert Mwangi
  * SWE-350
@@ -13,6 +11,8 @@
  * Hardware configuration for the DE10-Standard
  * ARM HPS and memory-mapped FPGA peripherals.
  */
+#ifndef PARKING_OCCUPANCY_CONFIG_H
+#define PARKING_OCCUPANCY_CONFIG_H
 
 /* Lightweight HPS-to-FPGA bridge configuration. */
 #define LW_BRIDGE_BASE     0xFF200000

@@ -42,7 +42,7 @@ static uint32_t stable_button_state = KEY_MASK;
 static uint64_t last_change_ms[4] = {0};
 
 /**
- * @brief Initializes the pushbutton event detector.
+ * Initializes the pushbutton event detector.
  *
  * Stores the initial button state so that a button
  * already pressed during startup is not counted
@@ -66,14 +66,14 @@ void button_event_init(uint32_t initial_state, uint64_t initial_time_ms)
     }
 }
 /**
- * @brief Detects newly pressed pushbuttons.
+ * Detects newly pressed pushbuttons.
  *
  * Compares the previous and current button states
  * to identify falling edges (1 to 0).
  *
- * @param current_state Current state of KEY0–KEY3.
+ * Current state of KEY0–KEY3.
  *
- * @return Bit mask identifying newly pressed buttons.
+ * Return bit mask identifying newly pressed buttons.
  */
 uint32_t button_detect_press(uint32_t current_state, uint64_t current_time_ms)
 {

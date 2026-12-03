@@ -26,7 +26,7 @@
 static uint32_t occupancy_count = 0;
 
 /**
- * @brief Initialize the parking occupancy controller.
+ * Initialize the parking occupancy controller.
  *
  * Resets the current occupancy count to zero.
  */
@@ -37,12 +37,12 @@ void parking_init(void)
 }
 
 /**
- * @brief Processes a vehicle entry event.
+ * Processes a vehicle entry event.
  *
  * Increments the occupancy count when the parking lot
  * has not reached its maximum capacity.
  *
- * @return 0 if entry is successful.
+ * Return 0 if entry is successful.
  *        -1 if the parking lot is full.
  */
 int parking_vehicle_entry(void)
@@ -60,12 +60,12 @@ int parking_vehicle_entry(void)
 }
 
 /**
- * @brief Processes a vehicle exit event.
+ * Processes a vehicle exit event.
  *
  * Decrements the occupancy count when at least
  * one vehicle is currently parked.
  *
- * @return 0 if the exit is successful.
+ * Return 0 if the exit is successful.
  *        -1 if the parking lot is empty.
  */
 int parking_vehicle_exit(void)
@@ -83,12 +83,12 @@ int parking_vehicle_exit(void)
 }
 
 /**
- * @brief Retrieves the current parking occupancy.
+ * Retrieves the current parking occupancy.
  *
  * Provides read-only access to the number of vehicles
  * currently parked.
  *
- * @return Current number of parked vehicles.
+ * Return current number of parked vehicles.
  */
 uint32_t parking_get_occupancy(void)
 {
@@ -97,12 +97,12 @@ uint32_t parking_get_occupancy(void)
 }
 
 /**
- * @brief Retrieves the number of available parking spaces.
+ * Retrieves the number of available parking spaces.
  *
  * Calculates the remaining capacity by subtracting
  * the current occupancy from the maximum parking capacity.
  *
- * @return Number of available parking spaces.
+ * Return number of available parking spaces.
  */
 uint32_t parking_get_available_spaces(void)
 {
