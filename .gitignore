@@ -39,3 +39,9 @@ simulation/questa/msim_transcript
 /hps/*.o
 /hps/src/*.o
 /hps/parking_occupancy
+
+# Local VS Code configuration
+.vscode/
+
+# Generated unit test executable
+/hps/test_parking_controller
