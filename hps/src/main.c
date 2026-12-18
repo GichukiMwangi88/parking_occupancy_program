@@ -107,6 +107,9 @@ int main(void)
 
     printf("FPGA hardware initialized successfully.\n");
 
+    // Clear all the HEX displays
+    hex_clear();
+
 
     // Initialize the parking lot with zero occupied spaces.
     parking_init();

@@ -217,3 +217,25 @@ int hex_display_available_spaces(uint32_t available)
     // Both digits were written successfully.
     return 0;
 }
+
+void hex_clear(void)
+{
+    volatile uint32_t *hex3_hex0_register = 
+        hal_get_register(HEX3_HEX0_BASE);
+
+    volatile uint32_t *hex5_hex4_register = 
+        hal_get_register(HEX5_HEX4_BASE);
+
+    // Validate both register pointers.
+    if (hex3_hex0_register == NULL ||
+        hex5_hex4_register == NULL)
+    {
+        return;
+    }
+
+    // Turn off all seven segments on HEX0 through HEX3.
+    *hex3_hex0_register = 0x7F7F7F7F;
+
+    // Turn off all seven segments on HEX4 and HEX5.
+    *hex5_hex4_register = 0x00007F7F;
+}

@@ -47,4 +47,9 @@ int hex_display_write(uint8_t display_index, uint8_t digit);
  */
 int hex_display_available_spaces(uint32_t available);
 
+/**
+ * Function to clear all HEX displays
+ */
+void hex_clear(void);
+
 #endif /* HEX_DISPLAY_H */
